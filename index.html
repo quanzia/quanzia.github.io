@@ -168,6 +168,32 @@
   .career-row .body h3 { font-size: 16.5px; font-weight: 600; }
   .career-row .body p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 
+  /* ---------- 现场照片 ---------- */
+  .photo-hero { margin-top: 30px; }
+  .photo-hero img {
+    width: 100%; display: block; border-radius: 2px;
+    aspect-ratio: 1600 / 1068; object-fit: cover;
+    background: var(--line);
+  }
+  .photo-cap {
+    font-family: var(--serif); font-size: 13px; color: var(--muted);
+    margin-top: 10px; letter-spacing: .05em;
+  }
+  .photo-grid {
+    margin-top: 20px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  }
+  .photo-grid figure { margin: 0; }
+  .photo-grid img {
+    width: 100%; display: block; border-radius: 2px;
+    aspect-ratio: 3 / 2; object-fit: cover;
+    background: var(--line);
+  }
+  .photo-grid figcaption { font-family: var(--serif); font-size: 12.5px; color: var(--muted); margin-top: 8px; letter-spacing: .05em; }
+  @media (max-width: 720px) {
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+
   /* ---------- 页脚 ---------- */
   footer {
     margin-top: 84px; border-top: 1px solid var(--line);
@@ -300,6 +326,38 @@
         <div class="desc">政府背书行业大会连续运营，主论坛与配套活动整体把控。</div>
       </div>
     </div>
+  </section>
+
+  <!-- 现场 -->
+  <section id="onsite">
+    <div class="kicker">On Site ／ 现场</div>
+    <h2>会场的分量，照片替我说</h2>
+    <p class="lead">以下现场照片选自「上海海思 2025 创新峰会」——主会场与创新之夜晚宴的统筹执行。更多项目现场见下方项目足迹的云相册。</p>
+
+    <div class="photo-hero">
+      <img src="photos/summit-hall.jpg" alt="上海海思 2025 创新峰会主会场全景：舞台大屏与满座观众席" width="1600" height="1068" loading="lazy">
+      <div class="photo-cap">主会场全景 · 上海海思 2025 创新峰会</div>
+    </div>
+
+    <div class="photo-grid">
+      <figure>
+        <img src="photos/summit-wide.jpg" alt="峰会会场广角：演讲大屏与观众席" width="1600" height="1067" loading="lazy">
+        <figcaption>峰会现场 · 会场广角</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/summit-keynote.jpg" alt="演讲舞台：演讲者与主题大屏" width="1600" height="1067" loading="lazy">
+        <figcaption>主论坛演讲环节</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/gala-hall.jpg" alt="创新之夜晚宴宴会厅全景：舞台灯光与宾客桌席" width="1600" height="1067" loading="lazy">
+        <figcaption>创新之夜晚宴 · 宴会厅全景</figcaption>
+      </figure>
+    </div>
+    <div class="photo-hero" style="margin-top: 22px;">
+      <img src="photos/gala-screen.jpg" alt="创新之夜晚宴：主题大屏与会场氛围" width="1600" height="1067" loading="lazy">
+      <div class="photo-cap">创新之夜晚宴 · 主题大屏</div>
+    </div>
+    <div class="note" style="margin-top: 18px;">现场照片版权归活动主办方所有，此处仅作个人履历展示。</div>
   </section>
 
   <!-- 项目足迹 -->
