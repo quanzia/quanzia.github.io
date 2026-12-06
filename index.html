@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>杨俊泉 · 活动 / 会展项目总监</title>
+<title>杨俊泉 · 活动 / 会展项目总监 · 个人简历</title>
 <meta name="description" content="杨俊泉，活动/会展项目总监。18 年活动行业全链路，主导 58 个 B 端活动项目，经手预算规模超 3,200 万元。">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
@@ -195,7 +195,7 @@
   /* ---------- 英雄区 ---------- */
   .hero {
     position: relative; min-height: 92vh;
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr);
+    display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.2fr);
     gap: clamp(28px, 5vw, 72px); align-items: center;
     padding: 150px 0 60px;
   }
@@ -233,7 +233,7 @@
   }
   .hero .role {
     margin-top: 24px; font-size: clamp(12px, 1.5vw, 15px);
-    letter-spacing: .55em; font-weight: 500;
+    letter-spacing: .5em; font-weight: 500;
     font-family: var(--latin);
     color: var(--ink); opacity: .8;
   }
@@ -250,9 +250,31 @@
   .hero-anim > *:nth-child(1) { animation-delay: .1s; }
   .hero-anim > *:nth-child(2) { animation-delay: .28s; }
   .hero-anim > *:nth-child(3) { animation-delay: .46s; }
+  .hero-anim > *:nth-child(4) { animation-delay: .58s; }
   @keyframes heroIn {
     to { opacity: 1; transform: none; filter: none; }
   }
+
+  /* 时钟与倒数装饰（参考影视工作室站） */
+  .clockline {
+    display: flex; align-items: center; gap: 18px; margin-top: 30px;
+    font-family: var(--latin); color: var(--muted);
+    opacity: 0; animation: heroIn 1s var(--ease) .7s forwards;
+  }
+  .clockline .clock {
+    font-size: 15px; font-weight: 700; letter-spacing: .18em; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .clockline .orn {
+    font-size: 12px; letter-spacing: .32em; white-space: nowrap; overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .clockline .tz {
+    font-size: 10px; letter-spacing: .3em; border: 1px solid var(--line);
+    padding: 2px 10px; border-radius: 999px; text-transform: uppercase;
+  }
+
   .figures {
     padding: clamp(24px, 3vw, 40px);
     display: grid; gap: 26px;
@@ -316,82 +338,104 @@
     to { transform: translateX(-50%); }
   }
 
-  /* ---------- 案例 ---------- */
-  .cases { margin-top: 38px; display: grid; gap: 16px; }
-  .case {
-    position: relative;
-    display: grid; grid-template-columns: 150px minmax(0, 1.15fr) minmax(0, 1.25fr);
-    gap: clamp(16px, 3vw, 44px);
-    padding: 26px 28px;
-    align-items: baseline;
-    overflow: hidden;
-    transition: transform .45s var(--ease), border-color .45s, box-shadow .45s;
+  /* ---------- 主张 01/02/03 ---------- */
+  .manifesto { margin-top: 38px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .manifesto { grid-template-columns: 1fr; } }
+  .tenet {
+    position: relative; padding: 28px 28px 26px;
+    transition: transform .45s var(--ease), border-color .45s;
   }
-  .case::before {
-    content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
-    background: var(--grad); opacity: 0; transition: opacity .4s;
+  .tenet:hover { transform: translateY(-5px); border-color: rgba(63, 169, 255, .4); }
+  .tenet .no {
+    display: inline-block;
+    font-family: var(--latin); font-size: 36px; font-weight: 700; line-height: 1;
+    letter-spacing: .02em;
+    padding: 12px 20px; border-radius: 16px;
+    background: #0D1620;
+    box-shadow:
+      inset 2px 2px 6px rgba(255, 255, 255, .08),
+      inset -3px -3px 9px rgba(0, 0, 0, .55),
+      0 12px 26px rgba(0, 0, 0, .35);
   }
-  .case:hover {
-    transform: translateY(-5px);
-    border-color: rgba(63, 169, 255, .4);
+  .tenet .no .grad-text { display: inline-block; }
+  .tenet h3 {
+    font-family: var(--display); font-size: 21px; font-weight: 400;
+    margin-top: 16px;
   }
-  .case:hover::before { opacity: 1; }
-  .case .when {
-    font-family: var(--latin); font-size: 13px; letter-spacing: .14em; white-space: nowrap;
-    color: var(--muted); font-weight: 500;
+  .tenet p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- 项目经历 ---------- */
+  .yeargroup { margin-top: 52px; }
+  .year-head {
+    display: flex; align-items: baseline; gap: 20px;
+    border-bottom: 1px solid var(--line); padding-bottom: 10px;
   }
-  .case .when b {
-    display: block; font-size: 30px; font-weight: 700; letter-spacing: .01em; line-height: 1.25;
+  .year-head .y {
+    font-family: var(--latin); font-size: clamp(44px, 6vw, 76px);
+    font-weight: 700; line-height: 1; letter-spacing: -.01em;
     background: var(--grad); -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .case .what h3 {
-    font-family: var(--display); font-size: 21px; font-weight: 400; line-height: 1.55;
+  .year-head .c {
+    font-family: var(--latin); font-size: 12px; letter-spacing: .3em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .prow {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) 150px 118px;
+    gap: 8px 22px; align-items: baseline;
+    padding: 17px 8px;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s, padding-left .35s var(--ease);
+  }
+  .prow:hover { background: rgba(63, 169, 255, .05); padding-left: 20px; }
+  .prow .d {
+    font-family: var(--latin); font-size: 12.5px; font-weight: 700;
+    letter-spacing: .08em; white-space: nowrap; color: var(--muted);
+  }
+  .prow .n {
+    font-family: var(--display); font-size: 19px; font-weight: 400;
+    letter-spacing: .015em; line-height: 1.5;
     transition: color .3s;
   }
-  .case:hover .what h3 { color: #7FD3FF; }
-  .case .what .tag {
-    display: inline-block; margin-top: 8px;
-    font-family: var(--latin); font-size: 11px; letter-spacing: .2em; font-weight: 600;
-    color: var(--ink); opacity: .92;
-    border: 1px solid rgba(63, 169, 255, .38); border-radius: 999px;
-    padding: 3px 14px;
-    background: rgba(63, 169, 255, .12);
-    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, .1), inset -2px -2px 6px rgba(0, 0, 0, .35);
+  .prow:hover .n { color: #7FD3FF; }
+  .prow .n a {
+    color: inherit; text-decoration: none;
+    background-image: linear-gradient(90deg, var(--blue), var(--blue));
+    background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%;
+    transition: background-size .35s var(--ease);
   }
-  .case .desc { font-size: 14.5px; color: var(--muted); }
+  .prow:hover .n a { background-size: 100% 1px; }
+  .prow .p {
+    font-family: var(--latin); font-size: 11.5px; letter-spacing: .16em;
+    color: var(--muted); text-transform: uppercase; font-weight: 500;
+  }
+  .prow .t {
+    justify-self: end;
+    font-family: var(--latin); font-size: 10px; letter-spacing: .18em;
+    color: var(--muted); text-transform: uppercase; font-weight: 600;
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px;
+    white-space: nowrap;
+  }
+  .prow .t.live { border-color: rgba(46, 217, 195, .4); color: var(--hot); }
+  .prow .t.inner { opacity: .75; }
+  @media (max-width: 860px) {
+    .prow { grid-template-columns: 72px minmax(0, 1fr); }
+    .prow .p { grid-column: 2; }
+    .prow .t { grid-column: 2; justify-self: start; }
+  }
 
-  /* ---------- 现场：项目照片组 ---------- */
-  .proj { margin-top: 46px; }
-  .proj-head {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px;
-    margin-bottom: 6px;
+  /* ---------- 现场照片 ---------- */
+  .photo-band {
+    margin-top: 36px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
   }
-  .proj-head h3 {
-    font-family: var(--display); font-size: 25px; font-weight: 400; letter-spacing: .02em;
-  }
-  .proj-head h3 .yr {
-    font-family: var(--latin); font-weight: 700; letter-spacing: .02em; margin-right: 6px;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .proj-meta {
-    font-family: var(--latin); font-size: 11.5px; letter-spacing: .14em; color: var(--muted);
-    font-weight: 500;
-    border: 1px solid var(--line); border-radius: 999px; padding: 4px 15px;
-    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, .07), inset -2px -2px 6px rgba(0, 0, 0, .4);
-  }
-  .proj-desc { font-size: 14.5px; color: var(--muted); max-width: 56em; margin: 6px 0 14px; }
-  .proj-photos {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
-  }
-  .proj-photos.one { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 860px) { .photo-band { grid-template-columns: repeat(2, 1fr); } }
   .tile {
     position: relative; overflow: hidden; border-radius: 14px;
     border: 1px solid var(--line);
     transition: box-shadow .5s var(--ease), transform .5s var(--ease);
   }
-  .proj-photos.one .tile { max-width: 58%; }
   .tile img {
     width: 100%; height: 100%; object-fit: cover; display: block;
     aspect-ratio: 3 / 2;
@@ -410,7 +454,7 @@
   .tile .cap {
     position: absolute; inset: auto 0 0 0;
     padding: 36px 16px 12px;
-    font-family: var(--display); font-size: 14px; letter-spacing: .12em;
+    font-family: var(--display); font-size: 13.5px; letter-spacing: .12em;
     background: linear-gradient(180deg, transparent, rgba(6, 10, 14, .88));
     transform: translateY(8px); opacity: .92;
     transition: transform .45s var(--ease), opacity .45s;
@@ -424,68 +468,7 @@
     border-radius: 0 10px 10px 0;
   }
 
-  /* ---------- 项目足迹 ---------- */
-  .index { margin-top: 30px; columns: 2; column-gap: 48px; }
-  @media (max-width: 720px) { .index { columns: 1; } }
-  .idx-item {
-    break-inside: avoid;
-    display: flex; align-items: baseline; gap: 10px;
-    padding: 10px 4px; border-bottom: 1px solid var(--line);
-    font-size: 14.5px;
-    transition: background .3s, padding-left .3s var(--ease);
-  }
-  .idx-item:hover { background: rgba(255, 255, 255, .035); padding-left: 12px; }
-  .idx-item .d {
-    font-family: var(--latin); font-size: 12px; white-space: nowrap; font-weight: 700;
-    letter-spacing: .06em;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .idx-item .n { flex: 1; }
-  .idx-item .n a {
-    color: var(--ink); text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    transition: color .3s, border-color .3s;
-  }
-  .idx-item .n a:hover { color: #7FD3FF; border-color: var(--blue); }
-  .idx-item .inner {
-    font-family: var(--latin); font-size: 10px; letter-spacing: .16em; color: var(--muted);
-    border: 1px solid var(--line); padding: 1px 9px; border-radius: 999px; white-space: nowrap;
-    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, .06), inset -2px -2px 5px rgba(0, 0, 0, .4);
-  }
-
-  /* ---------- 能力 ---------- */
-  .skills { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 720px) { .skills { grid-template-columns: 1fr; } }
-  .skill-group {
-    position: relative; padding: 28px 28px 26px;
-    overflow: hidden;
-    transition: transform .45s var(--ease), border-color .45s, box-shadow .5s;
-  }
-  .skill-group:hover { transform: translateY(-5px); border-color: rgba(155, 107, 255, .45); }
-  .skill-group .no {
-    display: inline-block;
-    font-family: var(--latin); font-size: 36px; font-weight: 700; line-height: 1;
-    letter-spacing: .02em;
-    padding: 12px 20px; border-radius: 16px;
-    background: #0D1620;
-    box-shadow:
-      inset 2px 2px 6px rgba(255, 255, 255, .08),
-      inset -3px -3px 9px rgba(0, 0, 0, .55),
-      0 12px 26px rgba(0, 0, 0, .35);
-  }
-  .skill-group .no .grad-text { display: inline-block; }
-  .skill-group h3 {
-    font-family: var(--display); font-size: 20px; font-weight: 400;
-    margin-top: 16px; display: flex; align-items: baseline; gap: 12px;
-  }
-  .skill-group h3::after {
-    content: ""; flex: 1; height: 1px;
-    background: linear-gradient(90deg, rgba(63,169,255,.55), transparent);
-  }
-  .skill-group p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
-
-  /* ---------- 履历 ---------- */
+  /* ---------- 工作经历 ---------- */
   .career { margin-top: 34px; position: relative; padding-left: 26px; }
   .career::before {
     content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px;
@@ -504,8 +487,41 @@
     background: var(--grad); -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .career-row .body h3 { font-family: var(--display); font-size: 19px; font-weight: 400; margin-top: 4px; }
-  .career-row .body p { font-size: 14.5px; color: var(--muted); margin-top: 6px; max-width: 46em; }
+  .career-row .body h3 {
+    font-family: var(--display); font-size: 19px; font-weight: 400; margin-top: 4px;
+    display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline;
+  }
+  .career-row .body h3 .sub {
+    font-family: var(--latin); font-size: 12px; letter-spacing: .16em;
+    color: var(--muted); font-weight: 500;
+  }
+  .career-row .body p { font-size: 14.5px; color: var(--muted); margin-top: 8px; max-width: 52em; }
+  .career-row .body ul { margin: 8px 0 0 1.2em; font-size: 14.5px; color: var(--muted); }
+  .career-row .body li { margin: 4px 0; max-width: 52em; }
+  .career-row .body p strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- 核心技能 ---------- */
+  .skills { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 720px) { .skills { grid-template-columns: 1fr; } }
+  .skill-group {
+    position: relative; padding: 28px 28px 26px;
+    overflow: hidden;
+    transition: transform .45s var(--ease), border-color .45s, box-shadow .5s;
+  }
+  .skill-group:hover { transform: translateY(-5px); border-color: rgba(155, 107, 255, .45); }
+  .skill-group h3 {
+    font-family: var(--display); font-size: 20px; font-weight: 400;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .skill-group h3 .en {
+    font-family: var(--latin); font-size: 11px; letter-spacing: .3em;
+    color: var(--muted); text-transform: uppercase; font-weight: 600;
+  }
+  .skill-group h3::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(63,169,255,.55), transparent);
+  }
+  .skill-group p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
 
   /* ---------- 页脚 ---------- */
   footer {
@@ -546,10 +562,7 @@
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; min-height: unset; padding-top: 130px; align-items: start; }
     .figures { grid-template-columns: repeat(2, 1fr); }
-    .case { grid-template-columns: 1fr; gap: 10px; }
-    .case .when b { font-size: 22px; }
-    .proj-photos { grid-template-columns: 1fr; }
-    .proj-photos.one .tile { max-width: 100%; }
+    .clockline .orn { display: none; }
     .bar nav a:not(.cta) { display: none; }
     .scroll-hint { display: none; }
   }
@@ -557,7 +570,7 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; filter: none; }
-    .hero-anim > *, .figures { opacity: 1; transform: none; filter: none; }
+    .hero-anim > *, .figures, .clockline { opacity: 1; transform: none; filter: none; }
   }
 </style>
 </head>
@@ -569,10 +582,10 @@
   <div class="bar">
     <div class="name grad-text">杨俊泉</div>
     <nav>
-      <a href="#cases">操盘案例</a>
+      <a href="#about">关于</a>
+      <a href="#works">项目</a>
       <a href="#onsite">现场</a>
-      <a href="#track">项目足迹</a>
-      <a href="#skills">能力</a>
+      <a href="#career">经历</a>
       <a class="cta" href="#contact">联系我</a>
     </nav>
   </div>
@@ -591,13 +604,18 @@
       </div>
     </div>
     <div class="hero-anim">
-      <h1>从提案到回款，<br>把每一场活动<br><span class="grad-text">做成确定性。</span></h1>
-      <div class="role">活动 ／ 会展项目总监 ／ 北京</div>
+      <h1>把每一场活动，<br><span class="grad-text">做成确定性。</span></h1>
+      <div class="role">杨俊泉 ／ 活动·会展项目总监 ／ 北京</div>
       <p class="pitch">
-        18 年活动行业全链路：平面设计起步，历经策划、项目经理，2023 年起任项目总监。
-        主导 58 个 B 端活动项目，服务大型客户体系多年连续续约。
-        <strong>最懂如何管好乙方的乙方</strong>——招投标、供应商比价、现场执行、成本管控与结算，每一环都亲手做过。
+        18 年活动行业全链路：平面设计起步，历经设计管理、活动策划、项目经理，2023 年起任项目总监。
+        主导 58 个 B 端活动项目，深耕华为系与中汽中心系两大年度框架客户，多年连续续约。
+        <strong>最懂如何管好乙方的乙方</strong>——从提案到回款，每一环亲手做过。
       </p>
+      <div class="clockline">
+        <span class="clock" id="clock">00:00:00</span>
+        <span class="orn">3 · · 2 · · 1 · · 0 · · 1 · · 2 · · 3</span>
+        <span class="tz">CST</span>
+      </div>
     </div>
     <div class="figures glass prism">
       <div class="fig"><div class="num"><span data-count="18">0</span><em>年</em></div><div class="lab">活动行业全链路</div></div>
@@ -611,73 +629,164 @@
   <!-- 跑马灯 -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-inner">
-      <span>HiFS 金融峰会海外场</span><span>中国 RISC-V 生态大会</span><span>总裁之夜暨颁奖典礼</span><span>ICPC 挑战赛冠军杯</span><span>世界智能驾驶挑战赛</span><span>问界 M9 试驾</span><span>中国氢能大会</span>
-      <span>HiFS 金融峰会海外场</span><span>中国 RISC-V 生态大会</span><span>总裁之夜暨颁奖典礼</span><span>ICPC 挑战赛冠军杯</span><span>世界智能驾驶挑战赛</span><span>问界 M9 试驾</span><span>中国氢能大会</span>
+      <span>行业峰会</span><span>国际赛事运营</span><span>品牌发布会</span><span>车企品鉴与试驾</span><span>年度框架客户</span><span>提案到回款</span><span>设计出身的项目管理</span>
+      <span>行业峰会</span><span>国际赛事运营</span><span>品牌发布会</span><span>车企品鉴与试驾</span><span>年度框架客户</span><span>提案到回款</span><span>设计出身的项目管理</span>
     </div>
   </div>
 
-  <!-- 操盘案例 -->
-  <section id="cases">
-    <div class="kicker grad-text reveal">Selected Work ／ 操盘案例</div>
-    <h2 class="reveal">标杆项目，<span class="grad-text">独立扛住</span></h2>
-    <p class="lead reveal">从国际峰会到科技大会、国际赛事、车企活动——重大项目从需求对接、方案报价、招投标到现场执行、结算回款，全生命周期负责。</p>
+  <!-- 关于 / 个人简介 -->
+  <section id="about">
+    <div class="kicker grad-text reveal">About ／ 个人简介</div>
+    <h2 class="reveal">设计出身的<span class="grad-text">项目管理者</span></h2>
+    <p class="lead reveal">18 年活动行业全链路从业者：从平面设计起步，历经设计管理、活动策划、项目经理，2016 年加入北京杰创整合文化传播有限公司，2023 年起任项目总监。主导 58 个 B 端活动项目，覆盖行业峰会、国际赛事运营、品牌发布会、车企品鉴四大类型；深耕华为（慧通 / 终端 / 云）、中国汽车技术研究中心（信科 / 政研 / 传媒）两大年度框架客户，多年连续续约；同时服务 36氪、顺为资本、五源资本等科技与资本类客户。擅长多项目并行管理、预算与供应商统筹、现场风险把控，具备设计 / 执行团队带教经验，兼顾效果还原度与成本控制。</p>
 
-    <div class="cases">
-      <div class="case glass prism reveal">
-        <div class="when"><b>2026</b>上海 · 海外</div>
-        <div class="what">
-          <h3>HiFS 金融峰会海外场</h3>
-          <span class="tag">整体运营负责</span>
-        </div>
-        <div class="desc">含南部非洲金融峰会分会场，跨境活动落地，个人操盘规模最大的项目。</div>
+    <div class="manifesto">
+      <div class="tenet glass prism reveal">
+        <div class="no"><span class="grad-text">01</span></div>
+        <h3>全链路，每一环亲手做过</h3>
+        <p>需求对接、方案报价、招投标、现场执行、供应商与成本管控、结算回款——从提案到回款的完整闭环，是项目确定性的底层。</p>
       </div>
-      <div class="case glass prism reveal">
-        <div class="when"><b>2026</b>深圳</div>
-        <div class="what">
-          <h3>华为中国合作伙伴大会 2026 总裁之夜暨颁奖典礼</h3>
-          <span class="tag">全流程运营</span>
-        </div>
-        <div class="desc">5,000 人+ 产业生态旗舰盛会（深圳宝安国际会展中心）框架下的高规格颁奖典礼，全流程运营；细节可面谈。</div>
+      <div class="tenet glass prism reveal">
+        <div class="no"><span class="grad-text">02</span></div>
+        <h3>两大年度框架客户，连续续约</h3>
+        <p>华为系与中汽中心系的对接与执行标准都熟悉：需求预判、跨部门协调、续约支撑，最懂如何管好乙方的乙方。</p>
       </div>
-      <div class="case glass prism reveal">
-        <div class="when"><b>2025</b>北京</div>
-        <div class="what">
-          <h3>首届中国 RISC-V 生态大会</h3>
-          <span class="tag">大会运营负责</span>
-        </div>
-        <div class="desc">首届行业大会从 0 到 1 落地，成本与供应商管控做到同类项目最优水平。</div>
+      <div class="tenet glass prism reveal">
+        <div class="no"><span class="grad-text">03</span></div>
+        <h3>效果与成本，同时兑现</h3>
+        <p>设计判断降低外包依赖、提升提案通过率；预算编制与控本、供应商统筹比价、现场风险预案，把效果还原度做进成本里。</p>
       </div>
-      <div class="case glass prism reveal">
-        <div class="when"><b>2025</b>上海</div>
-        <div class="what">
-          <h3>2025 ICPC Challenge Championship powered by Huawei</h3>
-          <span class="tag">活动运营负责</span>
-        </div>
-        <div class="desc">全球 30+ 国家和地区 110+ 顶尖选手与教练同场，围绕大语言模型记忆管理的 5 小时极限挑战，赛事执行与现场体验双线把控。</div>
+    </div>
+  </section>
+
+  <!-- 项目经历 -->
+  <section id="works">
+    <div class="kicker grad-text reveal">Selected Works ／ 项目经历 · 2022 — 2026</div>
+    <h2 class="reveal">21 个代表项目，<span class="grad-text">由新到旧</span></h2>
+    <p class="lead reveal">行业峰会、国际赛事、品牌发布、车企品鉴与测试运营。点击项目名可看现场云相册（「对内」项目按保密要求不开放）。</p>
+
+    <div class="yeargroup reveal">
+      <div class="year-head"><span class="y">2026</span><span class="c">4 Projects</span></div>
+      <div class="prow">
+        <span class="d">2026.10</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/82927504?accessFrom=qrcode#/list" target="_blank" rel="noopener">2026 北京投资贸易洽谈会（京洽会）</a></span>
+        <span class="p">北京</span><span class="t live">云相册 ↗</span>
       </div>
-      <div class="case glass prism reveal">
-        <div class="when"><b>2024</b>赛事</div>
-        <div class="what">
-          <h3>世界智能驾驶挑战赛 WIDC</h3>
-          <span class="tag">赛事运营负责</span>
-        </div>
-        <div class="desc">多年多期的赛事运营合作，赛事执行与传播配套一体化交付。</div>
+      <div class="prow">
+        <span class="d">2026.05</span>
+        <span class="n">2026 HiFS 全球智慧金融峰会</span>
+        <span class="p">上海</span><span class="t inner">对内项目</span>
       </div>
-      <div class="case glass prism reveal">
-        <div class="when"><b>2024</b>丽江</div>
-        <div class="what">
-          <h3>问界 M9 大五座媒体试驾先享会</h3>
-          <span class="tag">项目负责</span>
-        </div>
-        <div class="desc">整体策划创意与拍摄布景、媒体试驾路线规划、试驾保障与车辆管理，雪山公路与古镇多场景氛围呈现。</div>
+      <div class="prow">
+        <span class="d">2026.03</span>
+        <span class="n">华为中国合作伙伴大会 2026 总裁之夜暨颁奖典礼</span>
+        <span class="p">深圳</span><span class="t inner">对内项目</span>
       </div>
-      <div class="case glass prism reveal">
-        <div class="when"><b>2023</b>行业大会</div>
-        <div class="what">
-          <h3>中国西部氢能大会 ／ 中国燃料电池汽车大会</h3>
-          <span class="tag">大会运营负责</span>
-        </div>
-        <div class="desc">政府背书行业大会连续运营，主论坛与配套活动整体把控。</div>
+      <div class="prow">
+        <span class="d">2026.01</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/70765295?accessFrom=qrcode#/list" target="_blank" rel="noopener">2025 金华威核心伙伴峰会</a></span>
+        <span class="p">成都</span><span class="t live">云相册 ↗</span>
+      </div>
+    </div>
+
+    <div class="yeargroup reveal">
+      <div class="year-head"><span class="y">2025</span><span class="c">8 Projects</span></div>
+      <div class="prow">
+        <span class="d">2025.11</span>
+        <span class="n">2025 ICPC Challenge Championship powered by Huawei</span>
+        <span class="p">上海</span><span class="t inner">对内项目</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.08</span>
+        <span class="n"><a href="https://m.alltuu.com/album/fbb5599a70e444233f5c31c1d1dd73d4?menu=live" target="_blank" rel="noopener">2025 华为 XMAGE 手机影像品鉴会（安吉）</a></span>
+        <span class="p">安吉</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.06</span>
+        <span class="n"><a href="https://m.alltuu.com/album/beeefff510178af69e5dcb5725bc25f3?menu=live" target="_blank" rel="noopener">2025 华为 XMAGE 手机影像品鉴会（上海）</a></span>
+        <span class="p">上海</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.05</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/pc/58071766/#/live" target="_blank" rel="noopener">2025 油气行业峰会</a></span>
+        <span class="p">北京</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.04</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/pc/15601242/#/live" target="_blank" rel="noopener">2025 香港智慧交通行业峰会</a></span>
+        <span class="p">香港</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.03</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/pc/16743950/#/live" target="_blank" rel="noopener">上海海思 2025 创新峰会</a></span>
+        <span class="p">上海</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.02</span>
+        <span class="n">2025 中国 RISC-V 生态大会</span>
+        <span class="p">北京</span><span class="t inner">对内项目</span>
+      </div>
+      <div class="prow">
+        <span class="d">2025.01</span>
+        <span class="n"><a href="https://m.alltuu.com/album/3003501379/?menu=live" target="_blank" rel="noopener">2025 尊界 S800 品鉴会</a></span>
+        <span class="p">上海</span><span class="t live">云相册 ↗</span>
+      </div>
+    </div>
+
+    <div class="yeargroup reveal">
+      <div class="year-head"><span class="y">2024</span><span class="c">6 Projects</span></div>
+      <div class="prow">
+        <span class="d">2024.12</span>
+        <span class="n"><a href="https://m.alltuu.com/album/1323572042/1670316063?menu=live" target="_blank" rel="noopener">2024 中汽冬测</a></span>
+        <span class="p">牙克石</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2024.09</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/94354903?accessFrom=qrcode" target="_blank" rel="noopener">2024 318 超充绿廊全线贯通发布会 &amp; 珠峰试驾</a></span>
+        <span class="p">拉萨—珠峰</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2024.09</span>
+        <span class="n">2024 鸿蒙智行双 9 川藏长测</span>
+        <span class="p">318 川藏段</span><span class="t">车企长测</span>
+      </div>
+      <div class="prow">
+        <span class="d">2024.08</span>
+        <span class="n">2024 问界 M9 大五座媒体试驾先享会</span>
+        <span class="p">丽江</span><span class="t">媒体试驾</span>
+      </div>
+      <div class="prow">
+        <span class="d">2024</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/17898700?accessFrom=qrcode#/live" target="_blank" rel="noopener">2024 世界智能驾驶挑战赛</a></span>
+        <span class="p">赛事运营</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2024</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/26270190?accessFrom=live#/live" target="_blank" rel="noopener">2024 中国石化车友节启动仪式</a></span>
+        <span class="p">品牌活动</span><span class="t live">云相册 ↗</span>
+      </div>
+    </div>
+
+    <div class="yeargroup reveal">
+      <div class="year-head"><span class="y">2023</span><span class="c">2 Projects</span></div>
+      <div class="prow">
+        <span class="d">2023</span>
+        <span class="n"><a href="https://my.31huiyi.com/m/d41e0000-a26c-de5a-b951-08db9e030266?theme=light" target="_blank" rel="noopener">2023 中国（西部）氢能大会</a></span>
+        <span class="p">行业大会</span><span class="t live">云相册 ↗</span>
+      </div>
+      <div class="prow">
+        <span class="d">2023</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/88472268?accessFrom=live" target="_blank" rel="noopener">2023 中国燃料电池汽车大会</a></span>
+        <span class="p">行业大会</span><span class="t live">云相册 ↗</span>
+      </div>
+    </div>
+
+    <div class="yeargroup reveal">
+      <div class="year-head"><span class="y">2022</span><span class="c">1 Project</span></div>
+      <div class="prow">
+        <span class="d">2022</span>
+        <span class="n"><a href="https://live.photoplus.cn/live/40186862?accessFrom=live" target="_blank" rel="noopener">2022 中国汽车极寒挑战赛</a></span>
+        <span class="p">赛事·测试</span><span class="t live">云相册 ↗</span>
       </div>
     </div>
   </section>
@@ -686,175 +795,40 @@
   <section id="onsite">
     <div class="kicker grad-text reveal">On Site ／ 现场</div>
     <h2 class="reveal">会场的分量，<span class="grad-text">照片替我说</span></h2>
-    <p class="lead reveal">每个项目 1—2 张大场景空镜：会场、展区、外场与车队氛围，看图即可感受现场的规模与质感。</p>
+    <p class="lead reveal">每个项目 1—2 张大场景空镜：会场、展区、外场与车队氛围。</p>
 
-    <div class="proj reveal">
-      <div class="proj-head">
-        <h3><span class="yr">2026</span> 华为中国合作伙伴大会</h3>
-        <div class="proj-meta">2026.03.19—20 · 深圳宝安国际会展中心 · 5000 人+</div>
+    <div class="photo-band">
+      <div class="tile prism reveal">
+        <img src="photos/partner-ext.jpg" alt="深圳国际会展中心外场空镜" loading="lazy">
+        <div class="cap">合作伙伴大会 · 会场外场</div>
       </div>
-      <p class="proj-desc">华为全年规模最大、覆盖伙伴群体最广的产业生态盛会。连续两年中标大会核心模块，负责策划、设计、现场执行与运营管理。</p>
-      <div class="proj-photos one">
-        <div class="tile prism">
-          <img src="photos/partner-ext.jpg" alt="深圳国际会展中心外场空镜与大会主视觉" loading="lazy">
-          <div class="cap">会场外场空镜 · 深圳国际会展中心</div>
-        </div>
+      <div class="tile prism reveal">
+        <img src="photos/haic-hall.jpg" alt="上海海思创新峰会主会场全景空镜" loading="lazy">
+        <div class="cap">海思创新峰会 · 主会场</div>
+      </div>
+      <div class="tile prism reveal">
+        <img src="photos/icpc-arch.jpg" alt="ICPC 挑战赛入口拱门空镜" loading="lazy">
+        <div class="cap">ICPC 冠军杯 · 赛事入口</div>
+      </div>
+      <div class="tile prism reveal">
+        <img src="photos/xmage-pool.jpg" alt="上生新所泳池区 XMAGE 品牌投影空镜" loading="lazy">
+        <div class="cap">XMAGE 品鉴会 · 泳池投影</div>
+      </div>
+      <div class="tile prism reveal">
+        <img src="photos/m9-snow.jpg" alt="问界 M9 停靠雪山观景平台" loading="lazy">
+        <div class="cap">问界 M9 试驾 · 雪山观景平台</div>
+      </div>
+      <div class="tile prism reveal">
+        <img src="photos/m9-horse.jpg" alt="问界 M9 与骑手穿行林间草地" loading="lazy">
+        <div class="cap">问界 M9 试驾 · 林间草地</div>
       </div>
     </div>
-
-    <div class="proj reveal">
-      <div class="proj-head">
-        <h3><span class="yr">2025</span> 上海海思创新大会</h3>
-        <div class="proj-meta">2025.09.24—25 · 上海虹桥绿地铂瑞酒店 · 1000 人+</div>
-      </div>
-      <p class="proj-desc">半导体与智能终端领域年度最高级别开放战略发布会，海思全面拥抱开放市场的标志性行业盛会。</p>
-      <div class="proj-photos">
-        <div class="tile prism">
-          <img src="photos/haic-hall.jpg" alt="上海海思创新大会主会场全景空镜" loading="lazy">
-          <div class="cap">主会场全景空镜</div>
-        </div>
-        <div class="tile prism">
-          <img src="photos/haic-install.jpg" alt="海思创新大会中庭品牌艺术装置" loading="lazy">
-          <div class="cap">中庭品牌艺术装置</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-head">
-        <h3><span class="yr">2025</span> ICPC Challenge Championship</h3>
-        <div class="proj-meta">2025.11 · 上海华为练秋湖园区 · 600 人+</div>
-      </div>
-      <p class="proj-desc">全球 30+ 国家和地区 110+ 顶尖选手与教练同场竞技，围绕「大语言模型记忆管理」设置 5 小时极限挑战。</p>
-      <div class="proj-photos">
-        <div class="tile prism">
-          <img src="photos/icpc-arch.jpg" alt="ICPC 挑战赛入口拱门与红毯空镜" loading="lazy">
-          <div class="cap">赛事入口空镜</div>
-        </div>
-        <div class="tile prism">
-          <img src="photos/icpc-open.jpg" alt="ICPC 挑战赛开幕式大场景" loading="lazy">
-          <div class="cap">开幕式大场景</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-head">
-        <h3><span class="yr">2025</span> 华为 XMAGE 手机影像品鉴会</h3>
-        <div class="proj-meta">2025.06.12 · 上海上生新所 · 200 人</div>
-      </div>
-      <p class="proj-desc">移动影像领域年度旗舰线下品鉴活动，落地上生新所艺术街区，汇聚摄影家协会专家与影像爱好者。</p>
-      <div class="proj-photos">
-        <div class="tile prism">
-          <img src="photos/xmage-pool.jpg" alt="上生新所泳池区 XMAGE 品牌投影空镜" loading="lazy">
-          <div class="cap">泳池区品牌投影空镜</div>
-        </div>
-        <div class="tile prism">
-          <img src="photos/xmage-showroom.jpg" alt="XMAGE 影像展厅氛围" loading="lazy">
-          <div class="cap">影像展厅氛围</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-head">
-        <h3><span class="yr">2025</span> WAIC 昇腾人工智能展</h3>
-        <div class="proj-meta">2025.07.26—29 · 上海 · 展区 800 ㎡+</div>
-      </div>
-      <p class="proj-desc">国产 AI 算力底座旗舰展区，首次线下展出业界最大规模昇腾 384 超节点真机，呈现 11 大行业智能化实践成果。</p>
-      <div class="proj-photos one">
-        <div class="tile prism">
-          <img src="photos/waic-booth.jpg" alt="WAIC 昇腾人工智能展主展区空镜" loading="lazy">
-          <div class="cap">昇腾主展区空镜</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-head">
-        <h3><span class="yr">2024</span> 问界 M9 大五座媒体试驾先享会</h3>
-        <div class="proj-meta">2024.08.16—27 · 丽江金茂凯悦酒店 / 阿美泽营地</div>
-      </div>
-      <p class="proj-desc">整体策划创意与拍摄布景、媒体试驾路线规划、试驾保障与车辆管理，雪山公路与古镇多场景氛围呈现。</p>
-      <div class="proj-photos">
-        <div class="tile prism">
-          <img src="photos/m9-snow.jpg" alt="问界 M9 停靠雪山观景平台" loading="lazy">
-          <div class="cap">雪山观景平台</div>
-        </div>
-        <div class="tile prism">
-          <img src="photos/m9-horse.jpg" alt="问界 M9 与骑手穿行林间草地" loading="lazy">
-          <div class="cap">林间草地外景</div>
-        </div>
-      </div>
-    </div>
-
     <div class="note reveal">现场照片选自公司项目案例集，版权归活动主办方所有，此处仅作个人履历展示。</div>
   </section>
 
-  <!-- 项目足迹 -->
-  <section id="track">
-    <div class="kicker grad-text reveal">Project Index ／ 2025 — 2026 项目足迹</div>
-    <h2 class="reveal">两年，<span class="grad-text">20 场活动</span></h2>
-    <p class="lead reveal">以下项目均配备现场照片云相册，点击名称可查看（部分相册设有密码，向我索取即可）。</p>
-    <div class="note reveal">涉密与内部项目仅列名称、不开放相册入口。照片仅供活动回顾，请勿外传。</div>
-
-    <div class="index reveal">
-      <div class="idx-item"><span class="d">2025.02 · 北京</span><span class="n">2025 中国 RISC-V 生态大会</span><span class="inner">内部项目</span></div>
-      <div class="idx-item"><span class="d">2025.09 · 上海</span><span class="n"><a href="https://live.photoplus.cn/live/pc/16743950/" target="_blank" rel="noopener">上海海思 2025 创新大会</a></span></div>
-      <div class="idx-item"><span class="d">2025.04 · 武汉</span><span class="n"><a href="https://live.photoplus.cn/live/pc/96713394/" target="_blank" rel="noopener">3GPP RAN4 #114-Bis Social Event</a></span></div>
-      <div class="idx-item"><span class="d">2025.04 · 香港</span><span class="n"><a href="https://live.photoplus.cn/live/pc/15601242/" target="_blank" rel="noopener">Huawei Smart Urban Rail Summit</a></span></div>
-      <div class="idx-item"><span class="d">2025.05 · 北京</span><span class="n"><a href="https://live.photoplus.cn/live/pc/58071766/" target="_blank" rel="noopener">2026 油气行业峰会</a></span></div>
-      <div class="idx-item"><span class="d">2025.05 · 深圳</span><span class="n"><a href="https://live.photoplus.cn/live/34835851?accessFrom=qrcode&userType=null&code=001nTnll2FDh3i4Ncqml2XStki0nTnl7&state=STATE" target="_blank" rel="noopener">开源鸿蒙开发者大会 2025</a></span></div>
-      <div class="idx-item"><span class="d">2025.06 · 上海</span><span class="n">中国终端核心零售合作伙伴晚宴</span><span class="inner">内部项目</span></div>
-      <div class="idx-item"><span class="d">2025.06 · 上海</span><span class="n"><a href="https://m.alltuu.com/album/beeefff510178af69e5dcb5725bc25f3?menu=live" target="_blank" rel="noopener">华为 XMAGE 手机影像品鉴会</a></span></div>
-      <div class="idx-item"><span class="d">2025.07 · 上海</span><span class="n"><a href="https://m.alltuu.com/topic/view/large/1004407742/" target="_blank" rel="noopener">WAIC — 昇腾高层交流</a></span></div>
-      <div class="idx-item"><span class="d">2025.07 · 上海</span><span class="n"><a href="https://m.alltuu.com/topic/view/large/1024222339/?from=qrCode" target="_blank" rel="noopener">WAIC — 昇腾人工智能展</a></span></div>
-      <div class="idx-item"><span class="d">2025.08 · 浙江</span><span class="n"><a href="https://m.alltuu.com/album/fbb5599a70e444233f5c31c1d1dd73d4?menu=live" target="_blank" rel="noopener">XMAGE 共见 · 安吉</a></span></div>
-      <div class="idx-item"><span class="d">2025.09 · 深圳</span><span class="n">2025 年中国终端 MKT 供应商大会</span><span class="inner">内部项目</span></div>
-      <div class="idx-item"><span class="d">2025.11 · 上海</span><span class="n">2025 ICPC Challenge Championship</span><span class="inner">内部项目</span></div>
-      <div class="idx-item"><span class="d">2025.12 · 上海</span><span class="n"><a href="https://live.photoplus.cn/live/47342872?accessFrom=qrcode" target="_blank" rel="noopener">华为开发者大赛暨开发者年度会议</a></span></div>
-      <div class="idx-item"><span class="d">2026.01 · 成都</span><span class="n"><a href="https://live.photoplus.cn/live/70765295?accessFrom=qrcode" target="_blank" rel="noopener">2025 金华威核心伙伴峰会</a></span></div>
-      <div class="idx-item"><span class="d">2026.03 · 深圳</span><span class="n">华为中国合作伙伴大会 2026 总裁之夜</span><span class="inner">内部项目</span></div>
-      <div class="idx-item"><span class="d">2026.05 · 上海</span><span class="n">2026 HiFS 金融峰会海外场</span><span class="inner">内部项目</span></div>
-      <div class="idx-item"><span class="d">2026.06 · 上海</span><span class="n"><a href="https://m.alltuu.com/topic/view/large/1016355675/?from=link" target="_blank" rel="noopener">华为智能光伏</a></span></div>
-      <div class="idx-item"><span class="d">2026.09 · 北京</span><span class="n"><a href="https://live.photoplus.cn/live/pc/15164823/#/live" target="_blank" rel="noopener">瑞迈特新品发布会</a></span></div>
-      <div class="idx-item"><span class="d">2026.10</span><span class="n"><a href="https://live.photoplus.cn/live/82927504?accessFrom=qrcode" target="_blank" rel="noopener">京洽会</a></span></div>
-    </div>
-  </section>
-
-  <!-- 能力 -->
-  <section id="skills">
-    <div class="kicker grad-text reveal">Capabilities ／ 能力</div>
-    <h2 class="reveal">甲方视角的<span class="grad-text">项目管理</span></h2>
-    <p class="lead reveal">在乙方全链路摸爬滚打过，所以最清楚预算该花在哪里、供应商该怎么管、现场哪里会出问题。</p>
-
-    <div class="skills">
-      <div class="skill-group glass prism reveal">
-        <div class="no"><span class="grad-text">01</span></div>
-        <h3>项目管理</h3>
-        <p>全生命周期管理、多项目并行、预算编制与控本、招投标、供应商统筹与比价、风险预案、结算回款。</p>
-      </div>
-      <div class="skill-group glass prism reveal">
-        <div class="no"><span class="grad-text">02</span></div>
-        <h3>大客户协作</h3>
-        <p>需求对接、方案提报、跨部门协调、年度框架客户维护与续约支撑，熟悉大型客户的对接与执行标准。</p>
-      </div>
-      <div class="skill-group glass prism reveal">
-        <div class="no"><span class="grad-text">03</span></div>
-        <h3>策划创意</h3>
-        <p>创意提案、活动流程设计、体验动线规划、活动文案——设计出身，提案表达有说服力。</p>
-      </div>
-      <div class="skill-group glass prism reveal">
-        <div class="no"><span class="grad-text">04</span></div>
-        <h3>设计与 AI 工具链</h3>
-        <p>平面设计、活动主视觉、物料视觉表达，Photoshop / Illustrator 熟练；AI 绘图选型、自动化信息流、行业调研提效。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 履历 -->
+  <!-- 工作经历 -->
   <section id="career">
-    <div class="kicker grad-text reveal">Career ／ 履历</div>
+    <div class="kicker grad-text reveal">Career ／ 工作经历</div>
     <h2 class="reveal">从设计师<span class="grad-text">到项目总监</span></h2>
 
     <div class="career">
@@ -862,15 +836,57 @@
         <div class="when">2016 — 至今</div>
         <div class="body">
           <h3>北京杰创整合文化传播有限公司</h3>
-          <p>项目总监（2023 — 至今）→ 项目经理（2020 — 2023）→ 活动策划（2018 — 2020）→ 平面设计（2016 — 2018）。同一家公司稳步晋升，完整走过 设计师 → 策划 → 项目经理 → 项目总监 的上升链路。</p>
+          <p><strong>项目总监　2023 — 至今</strong></p>
+          <ul>
+            <li>统筹多项目并行与团队带教，对重大项目从需求对接、方案报价、招投标，到现场执行、供应商与成本管控、结算回款的全生命周期负责</li>
+            <li>主导 HiFS 全球智慧金融峰会、中国 RISC-V 生态大会、世界智能驾驶挑战赛、问界 M9 品鉴等标杆项目</li>
+            <li>维护华为系、中汽中心系年度框架客户关系，支撑公司多年连续续约</li>
+            <li>把控项目视觉方案与现场执行效果，以设计判断降低外包依赖、提升提案通过率</li>
+          </ul>
+          <p><strong>项目经理　2020 — 2023</strong></p>
+          <ul>
+            <li>独立操盘政府背书行业峰会、国际赛事运营、车企发布会等多类型项目，完成提案—执行—结算全流程闭环</li>
+            <li>建立个人项目的成本与回款管理节奏，回款节点把控清晰</li>
+          </ul>
+          <p><strong>活动策划　2018 — 2020</strong>　创意提案、活动流程设计与体验动线规划，完成从设计岗到策划岗的转型</p>
+          <p><strong>平面设计（活动方向）　2016 — 2018</strong>　活动主视觉与物料设计，为策划与项目管理转型奠定基础</p>
         </div>
       </div>
       <div class="career-row reveal">
         <div class="when">2008 — 2016</div>
         <div class="body">
-          <h3>设计岗积累</h3>
-          <p>项邦国际广告（北京）、北京海逸盛世文化传播、北京嘉雷科技等，历任平面设计师、设计经理 / 主管。8 年设计功底，支撑今天每一次提案表达。</p>
+          <h3>设计岗积累<span class="sub">项邦国际广告 · 海逸盛世 · 嘉雷科技</span></h3>
+          <p>历任平面设计师、设计经理 / 主管。8 年设计功底，支撑今天每一次提案表达。</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心技能 -->
+  <section id="skills">
+    <div class="kicker grad-text reveal">Skills ／ 核心技能</div>
+    <h2 class="reveal">五种能力，<span class="grad-text">一套打法</span></h2>
+
+    <div class="skills">
+      <div class="skill-group glass prism reveal">
+        <h3>设计力<span class="en">Design</span></h3>
+        <p>平面设计、活动主视觉、物料视觉表达；Photoshop / Illustrator 熟练，可独立完成提案与执行物料。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <h3>策划力<span class="en">Creative</span></h3>
+        <p>创意提案、流程设计、体验动线、活动文案——提案表达有说服力。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <h3>项目管理力<span class="en">Management</span></h3>
+        <p>预算编制与控本、时间表排程、招投标、供应商统筹、风险预案、结算回款。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <h3>团队管理<span class="en">Team</span></h3>
+        <p>设计 / 执行团队带教，多项目资源调配。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <h3>客户管理<span class="en">Account</span></h3>
+        <p>年度框架客户维护，需求预判与续约支撑。</p>
       </div>
     </div>
   </section>
@@ -894,7 +910,7 @@
     </div>
     <div class="fine reveal">
       © 2026 杨俊泉 · 本页项目信息用于个人履历展示<br>
-      现场照片版权归活动主办方所有，仅作个人履历展示
+      现场照片版权归活动主办方所有，仅作个人履历展示；「对内」项目按保密要求不开放影像
     </div>
   </div>
 </footer>
@@ -908,6 +924,17 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // 实时时钟（北京时间）
+  const clockEl = document.getElementById('clock');
+  const tickClock = () => {
+    clockEl.textContent = new Date().toLocaleTimeString('zh-CN', {
+      hour12: false, timeZone: 'Asia/Shanghai',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+  };
+  tickClock();
+  setInterval(tickClock, 1000);
 
   // 滚动入场（错峰）+ 滚动兜底（IO 不可用时也能显示）
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

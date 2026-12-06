@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杨俊泉 · 活动 / 会展项目总监</title>
+<meta name="description" content="杨俊泉，活动/会展项目总监。18 年活动行业全链路，主导 58 个 B 端活动项目，经手预算规模超 3,200 万元。">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/index.css">
+<style>
+  :root {
+    --bg: #0A0E12;
+    --bg-soft: #0E141B;
+    --ink: #EFF4F6;
+    --muted: #8B98A3;
+    --line: rgba(233, 242, 246, .12);
+    --hot: #2ED9C3;
+    --blue: #3FA9FF;
+    --violet: #9B6BFF;
+    --grad: linear-gradient(100deg, #37E2D5 0%, #3FA9FF 48%, #9B6BFF 100%);
+    --max: 1120px;
+    --display: "LXGW WenKai", "LXGW WenKai Lite", "Kaiti SC", "STKaiti", "Songti SC", Georgia, serif;
+    --latin: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --ease: cubic-bezier(.22, .8, .28, 1);
+    --glass-line: rgba(233, 242, 246, .13);
+    --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--blue); color: #04121E; }
+
+  /* 全局颗粒质感 */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  /* 滚动进度条 */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: var(--grad); z-index: 100;
+    box-shadow: 0 0 12px rgba(63, 169, 255, .7);
+    transition: width .12s linear;
+  }
+
+  /* 渐变文字 */
+  .grad-text {
+    background: var(--grad);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: gradShift 7s linear infinite;
+  }
+  @keyframes gradShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* 入场动效 */
+  .reveal { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  .in {
+    opacity: 1; transform: none; filter: none;
+    transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+
+  /* ---------- 毛玻璃面板 ---------- */
+  .glass {
+    background: linear-gradient(165deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .025));
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--glass-hi), 0 24px 60px rgba(0, 0, 0, .38);
+    border-radius: 18px;
+  }
+  .figures.glass, header {
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  }
+
+  /* ---------- 极光背景 ---------- */
+  .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .aurora .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(52px); mix-blend-mode: screen;
+  }
+  .aurora .b1 {
+    width: 48vw; height: 48vw; left: -10vw; top: 4vh;
+    background: radial-gradient(circle, rgba(55, 226, 213, .55), transparent 65%);
+    animation: drift1 26s ease-in-out infinite alternate;
+  }
+  .aurora .b2 {
+    width: 40vw; height: 40vw; right: -8vw; top: -8vh;
+    background: radial-gradient(circle, rgba(155, 107, 255, .52), transparent 65%);
+    animation: drift2 32s ease-in-out infinite alternate;
+  }
+  .aurora .b3 {
+    width: 36vw; height: 36vw; right: 14vw; bottom: -16vh;
+    background: radial-gradient(circle, rgba(63, 169, 255, .5), transparent 65%);
+    animation: drift3 21s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 { to { transform: translate(12vw, -7vh) scale(1.2); } }
+  @keyframes drift2 { to { transform: translate(-9vw, 9vh) scale(1.12); } }
+  @keyframes drift3 { to { transform: translate(7vw, -11vh) scale(.86); } }
+
+  /* ---------- 色散折射 ---------- */
+  .prism { position: relative; }
+  .prism::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from 180deg,
+      transparent 0 30%, rgba(55, 226, 213, .85) 42%,
+      rgba(63, 169, 255, .85) 52%, rgba(122, 140, 255, .85) 62%,
+      rgba(155, 107, 255, .8) 70%, transparent 82% 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0; transition: opacity .5s var(--ease);
+    pointer-events: none;
+  }
+  .prism:hover::after { opacity: 1; }
+  .prism:hover {
+    box-shadow:
+      -10px 0 34px rgba(55, 226, 213, .2),
+      10px 0 34px rgba(110, 130, 255, .22),
+      var(--glass-hi), 0 28px 70px rgba(0, 0, 0, .45);
+  }
+
+  /* ---------- 顶栏 ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+    background: rgba(10, 14, 18, .55);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    max-width: var(--max); margin: 0 auto;
+    padding: 13px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .bar .name {
+    font-family: var(--display); font-size: 21px; font-weight: 400; letter-spacing: .12em;
+  }
+  .bar nav { display: flex; gap: 26px; font-size: 13px; align-items: center; }
+  .bar nav a {
+    color: var(--muted); text-decoration: none; letter-spacing: .18em;
+    font-family: var(--latin); font-weight: 500;
+    transition: color .25s; position: relative;
+  }
+  .bar nav a::after {
+    content: ""; position: absolute; left: 0; bottom: -5px; height: 2px; width: 0;
+    background: var(--grad); transition: width .3s var(--ease);
+  }
+  .bar nav a:hover { color: var(--ink); }
+  .bar nav a:hover::after { width: 100%; }
+  .bar nav a.cta {
+    color: #04121E; padding: 8px 20px; border-radius: 999px; letter-spacing: .2em;
+    font-family: var(--latin); font-weight: 700;
+    background: var(--grad); background-size: 160% 100%;
+    box-shadow: 0 4px 22px rgba(63, 169, 255, .32);
+    transition: transform .25s var(--ease), box-shadow .25s;
+  }
+  .bar nav a.cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(63, 169, 255, .5); }
+  .bar nav a.cta::after { display: none; }
+
+  /* ---------- 通用 ---------- */
+  main { max-width: var(--max); margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+  section { padding: 96px 0 8px; }
+  .kicker {
+    font-family: var(--latin); font-size: 12px; font-weight: 600;
+    letter-spacing: .42em; text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  h2 {
+    font-family: var(--display); font-size: clamp(32px, 4.4vw, 50px);
+    font-weight: 400; letter-spacing: .02em; line-height: 1.32; margin-bottom: 10px;
+  }
+  .lead { color: var(--muted); max-width: 46em; font-size: 16.5px; }
+
+  /* ---------- 英雄区 ---------- */
+  .hero {
+    position: relative; min-height: 92vh;
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr);
+    gap: clamp(28px, 5vw, 72px); align-items: center;
+    padding: 150px 0 60px;
+  }
+  .hero-bg {
+    position: absolute; top: -60px; bottom: 0;
+    left: 50%; width: 100vw; transform: translateX(-50%);
+    z-index: -1; overflow: hidden;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: .32; filter: saturate(1.1) contrast(1.05) hue-rotate(-8deg);
+    transform: scale(1.06);
+    animation: heroZoom 22s var(--ease) forwards;
+  }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(10,14,18,.55) 0%, rgba(10,14,18,.72) 55%, var(--bg) 100%),
+      radial-gradient(60% 55% at 18% 38%, rgba(55,226,213,.13), transparent 70%),
+      radial-gradient(50% 50% at 88% 20%, rgba(155,107,255,.12), transparent 70%);
+  }
+  .hero-bg .aurora { z-index: 2; opacity: .85; }
+  @keyframes heroZoom {
+    from { transform: scale(1.14); }
+    to { transform: scale(1.0); }
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(44px, 7.2vw, 88px);
+    line-height: 1.18; letter-spacing: .015em;
+    text-shadow:
+      -2px 0 28px rgba(55, 226, 213, .16),
+      2px 0 28px rgba(122, 140, 255, .18),
+      0 10px 60px rgba(0, 0, 0, .5);
+  }
+  .hero .role {
+    margin-top: 24px; font-size: clamp(12px, 1.5vw, 15px);
+    letter-spacing: .55em; font-weight: 500;
+    font-family: var(--latin);
+    color: var(--ink); opacity: .8;
+  }
+  .hero .pitch {
+    margin-top: 26px; font-size: 17px; max-width: 33em;
+    color: rgba(239, 244, 246, .88);
+  }
+  .hero .pitch strong {
+    font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-anim > * { opacity: 0; transform: translateY(34px); filter: blur(8px); animation: heroIn 1s var(--ease) forwards; }
+  .hero-anim > *:nth-child(1) { animation-delay: .1s; }
+  .hero-anim > *:nth-child(2) { animation-delay: .28s; }
+  .hero-anim > *:nth-child(3) { animation-delay: .46s; }
+  @keyframes heroIn {
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  .figures {
+    padding: clamp(24px, 3vw, 40px);
+    display: grid; gap: 26px;
+    opacity: 0; transform: translateX(30px); animation: heroIn 1s var(--ease) .62s forwards;
+  }
+  .figures .fig .num {
+    font-family: var(--latin); font-size: clamp(34px, 4vw, 54px);
+    font-weight: 700; line-height: 1.05; letter-spacing: -.01em;
+  }
+  .figures .fig .num em {
+    font-style: normal; font-size: .5em; margin-left: 3px; font-weight: 500;
+    font-family: var(--sans); letter-spacing: .1em;
+  }
+  .figures .fig .lab {
+    font-family: var(--latin); font-size: 11.5px; color: var(--muted);
+    letter-spacing: .26em; margin-top: 7px; text-transform: uppercase; font-weight: 500;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 26px; left: 24px;
+    font-family: var(--latin); font-size: 11px; font-weight: 600;
+    letter-spacing: .42em; color: var(--muted);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .scroll-hint::before {
+    content: ""; width: 1px; height: 44px;
+    background: linear-gradient(180deg, var(--hot), transparent);
+    animation: hintDrop 1.8s var(--ease) infinite;
+  }
+  @keyframes hintDrop {
+    0% { transform: scaleY(0); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: top; }
+    56% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ---------- 跑马灯 ---------- */
+  .marquee {
+    margin: 40px -100vw 0; padding: 16px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    overflow: hidden; white-space: nowrap;
+    background: linear-gradient(90deg, transparent, rgba(63,169,255,.06), transparent);
+  }
+  .marquee-inner {
+    display: inline-flex; gap: 56px;
+    animation: slide 42s linear infinite;
+    will-change: transform;
+  }
+  .marquee:hover .marquee-inner { animation-play-state: paused; }
+  .marquee span {
+    font-family: var(--display); font-size: 18px; letter-spacing: .18em;
+    color: var(--muted);
+    display: inline-flex; align-items: center; gap: 56px;
+  }
+  .marquee span::after {
+    content: "◆"; font-size: 8px;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- 案例 ---------- */
+  .cases { margin-top: 38px; display: grid; gap: 16px; }
+  .case {
+    position: relative;
+    display: grid; grid-template-columns: 150px minmax(0, 1.15fr) minmax(0, 1.25fr);
+    gap: clamp(16px, 3vw, 44px);
+    padding: 26px 28px;
+    align-items: baseline;
+    overflow: hidden;
+    transition: transform .45s var(--ease), border-color .45s, box-shadow .45s;
+  }
+  .case::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+    background: var(--grad); opacity: 0; transition: opacity .4s;
+  }
+  .case:hover {
+    transform: translateY(-5px);
+    border-color: rgba(63, 169, 255, .4);
+  }
+  .case:hover::before { opacity: 1; }
+  .case .when {
+    font-family: var(--latin); font-size: 13px; letter-spacing: .14em; white-space: nowrap;
+    color: var(--muted); font-weight: 500;
+  }
+  .case .when b {
+    display: block; font-size: 30px; font-weight: 700; letter-spacing: .01em; line-height: 1.25;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .case .what h3 {
+    font-family: var(--display); font-size: 21px; font-weight: 400; line-height: 1.55;
+    transition: color .3s;
+  }
+  .case:hover .what h3 { color: #7FD3FF; }
+  .case .what .tag {
+    display: inline-block; margin-top: 8px;
+    font-family: var(--latin); font-size: 11px; letter-spacing: .2em; font-weight: 600;
+    color: var(--ink); opacity: .92;
+    border: 1px solid rgba(63, 169, 255, .38); border-radius: 999px;
+    padding: 3px 14px;
+    background: rgba(63, 169, 255, .12);
+    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, .1), inset -2px -2px 6px rgba(0, 0, 0, .35);
+  }
+  .case .desc { font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- 现场：项目照片组 ---------- */
+  .proj { margin-top: 46px; }
+  .proj-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px;
+    margin-bottom: 6px;
+  }
+  .proj-head h3 {
+    font-family: var(--display); font-size: 25px; font-weight: 400; letter-spacing: .02em;
+  }
+  .proj-head h3 .yr {
+    font-family: var(--latin); font-weight: 700; letter-spacing: .02em; margin-right: 6px;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .proj-meta {
+    font-family: var(--latin); font-size: 11.5px; letter-spacing: .14em; color: var(--muted);
+    font-weight: 500;
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 15px;
+    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, .07), inset -2px -2px 6px rgba(0, 0, 0, .4);
+  }
+  .proj-desc { font-size: 14.5px; color: var(--muted); max-width: 56em; margin: 6px 0 14px; }
+  .proj-photos {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  }
+  .proj-photos.one { grid-template-columns: minmax(0, 1fr); }
+  .tile {
+    position: relative; overflow: hidden; border-radius: 14px;
+    border: 1px solid var(--line);
+    transition: box-shadow .5s var(--ease), transform .5s var(--ease);
+  }
+  .proj-photos.one .tile { max-width: 58%; }
+  .tile img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    aspect-ratio: 3 / 2;
+    transform: scale(1.02);
+    transition: transform .8s var(--ease), filter .8s;
+    filter: saturate(1.02) brightness(.96);
+  }
+  .tile:hover img { transform: scale(1.1); filter: saturate(1.2) brightness(1.06); }
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      -8px 0 30px rgba(55, 226, 213, .2),
+      8px 0 30px rgba(110, 130, 255, .22),
+      0 24px 60px rgba(0, 0, 0, .45);
+  }
+  .tile .cap {
+    position: absolute; inset: auto 0 0 0;
+    padding: 36px 16px 12px;
+    font-family: var(--display); font-size: 14px; letter-spacing: .12em;
+    background: linear-gradient(180deg, transparent, rgba(6, 10, 14, .88));
+    transform: translateY(8px); opacity: .92;
+    transition: transform .45s var(--ease), opacity .45s;
+  }
+  .tile:hover .cap { transform: none; opacity: 1; }
+  .note {
+    margin-top: 22px; padding: 13px 18px;
+    border-left: 3px solid var(--hot);
+    background: rgba(46, 217, 195, .07);
+    font-size: 13px; color: var(--muted);
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* ---------- 项目足迹 ---------- */
+  .index { margin-top: 30px; columns: 2; column-gap: 48px; }
+  @media (max-width: 720px) { .index { columns: 1; } }
+  .idx-item {
+    break-inside: avoid;
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 10px 4px; border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+    transition: background .3s, padding-left .3s var(--ease);
+  }
+  .idx-item:hover { background: rgba(255, 255, 255, .035); padding-left: 12px; }
+  .idx-item .d {
+    font-family: var(--latin); font-size: 12px; white-space: nowrap; font-weight: 700;
+    letter-spacing: .06em;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .idx-item .n { flex: 1; }
+  .idx-item .n a {
+    color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: color .3s, border-color .3s;
+  }
+  .idx-item .n a:hover { color: #7FD3FF; border-color: var(--blue); }
+  .idx-item .inner {
+    font-family: var(--latin); font-size: 10px; letter-spacing: .16em; color: var(--muted);
+    border: 1px solid var(--line); padding: 1px 9px; border-radius: 999px; white-space: nowrap;
+    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, .06), inset -2px -2px 5px rgba(0, 0, 0, .4);
+  }
+
+  /* ---------- 能力 ---------- */
+  .skills { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 720px) { .skills { grid-template-columns: 1fr; } }
+  .skill-group {
+    position: relative; padding: 28px 28px 26px;
+    overflow: hidden;
+    transition: transform .45s var(--ease), border-color .45s, box-shadow .5s;
+  }
+  .skill-group:hover { transform: translateY(-5px); border-color: rgba(155, 107, 255, .45); }
+  .skill-group .no {
+    display: inline-block;
+    font-family: var(--latin); font-size: 36px; font-weight: 700; line-height: 1;
+    letter-spacing: .02em;
+    padding: 12px 20px; border-radius: 16px;
+    background: #0D1620;
+    box-shadow:
+      inset 2px 2px 6px rgba(255, 255, 255, .08),
+      inset -3px -3px 9px rgba(0, 0, 0, .55),
+      0 12px 26px rgba(0, 0, 0, .35);
+  }
+  .skill-group .no .grad-text { display: inline-block; }
+  .skill-group h3 {
+    font-family: var(--display); font-size: 20px; font-weight: 400;
+    margin-top: 16px; display: flex; align-items: baseline; gap: 12px;
+  }
+  .skill-group h3::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(63,169,255,.55), transparent);
+  }
+  .skill-group p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- 履历 ---------- */
+  .career { margin-top: 34px; position: relative; padding-left: 26px; }
+  .career::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(180deg, var(--hot), var(--violet), transparent);
+    opacity: .6;
+  }
+  .career-row { position: relative; padding: 18px 0 22px; }
+  .career-row::before {
+    content: ""; position: absolute; left: -26px; top: 27px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--hot);
+    box-shadow: 0 0 14px rgba(46, 217, 195, .7);
+  }
+  .career-row .when {
+    font-family: var(--latin); font-size: 13px; letter-spacing: .18em; font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .career-row .body h3 { font-family: var(--display); font-size: 19px; font-weight: 400; margin-top: 4px; }
+  .career-row .body p { font-size: 14.5px; color: var(--muted); margin-top: 6px; max-width: 46em; }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    position: relative;
+    margin-top: 110px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .foot {
+    position: relative; z-index: 2;
+    max-width: var(--max); margin: 0 auto; padding: 84px 24px 74px;
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 44px;
+  }
+  @media (max-width: 820px) { .foot { grid-template-columns: 1fr; } }
+  .foot h2 {
+    font-size: clamp(30px, 4.4vw, 54px); line-height: 1.32;
+    font-family: var(--display); font-weight: 400;
+    text-shadow: -2px 0 28px rgba(55, 226, 213, .14), 2px 0 28px rgba(122, 140, 255, .16);
+  }
+  .foot .contact-list { margin-top: 28px; display: grid; gap: 14px; font-size: 16px; }
+  .foot .contact-list div { display: flex; gap: 18px; align-items: baseline; }
+  .foot .contact-list .k {
+    color: var(--muted); min-width: 4.5em; letter-spacing: .26em; font-size: 11px;
+    font-family: var(--latin); text-transform: uppercase; font-weight: 600;
+  }
+  .foot .contact-list a {
+    color: var(--ink); text-decoration: none; font-size: 23px; letter-spacing: .06em;
+    font-family: var(--latin); font-weight: 700;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s, color .3s;
+  }
+  .foot .contact-list a:hover { color: #7FD3FF; border-color: var(--blue); }
+  .foot .fine { align-self: end; font-size: 12.5px; color: var(--muted); line-height: 1.9; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; min-height: unset; padding-top: 130px; align-items: start; }
+    .figures { grid-template-columns: repeat(2, 1fr); }
+    .case { grid-template-columns: 1fr; gap: 10px; }
+    .case .when b { font-size: 22px; }
+    .proj-photos { grid-template-columns: 1fr; }
+    .proj-photos.one .tile { max-width: 100%; }
+    .bar nav a:not(.cta) { display: none; }
+    .scroll-hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; filter: none; }
+    .hero-anim > *, .figures { opacity: 1; transform: none; filter: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+  <div class="bar">
+    <div class="name grad-text">杨俊泉</div>
+    <nav>
+      <a href="#cases">操盘案例</a>
+      <a href="#onsite">现场</a>
+      <a href="#track">项目足迹</a>
+      <a href="#skills">能力</a>
+      <a class="cta" href="#contact">联系我</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 英雄区 -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="photos/partner-hall.jpg" alt="" aria-hidden="true">
+      <div class="aurora" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
+    </div>
+    <div class="hero-anim">
+      <h1>从提案到回款，<br>把每一场活动<br><span class="grad-text">做成确定性。</span></h1>
+      <div class="role">活动 ／ 会展项目总监 ／ 北京</div>
+      <p class="pitch">
+        18 年活动行业全链路：平面设计起步，历经策划、项目经理，2023 年起任项目总监。
+        主导 58 个 B 端活动项目，服务大型客户体系多年连续续约。
+        <strong>最懂如何管好乙方的乙方</strong>——招投标、供应商比价、现场执行、成本管控与结算，每一环都亲手做过。
+      </p>
+    </div>
+    <div class="figures glass prism">
+      <div class="fig"><div class="num"><span data-count="18">0</span><em>年</em></div><div class="lab">活动行业全链路</div></div>
+      <div class="fig"><div class="num"><span data-count="58">0</span><em>+</em></div><div class="lab">主导交付项目</div></div>
+      <div class="fig"><div class="num"><span data-count="3200">0</span><em>万+</em></div><div class="lab">经手预算规模</div></div>
+      <div class="fig"><div class="num"><span data-count="2">0</span><em>大体系</em></div><div class="lab">年度框架客户续约</div></div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>HiFS 金融峰会海外场</span><span>中国 RISC-V 生态大会</span><span>总裁之夜暨颁奖典礼</span><span>ICPC 挑战赛冠军杯</span><span>世界智能驾驶挑战赛</span><span>问界 M9 试驾</span><span>中国氢能大会</span>
+      <span>HiFS 金融峰会海外场</span><span>中国 RISC-V 生态大会</span><span>总裁之夜暨颁奖典礼</span><span>ICPC 挑战赛冠军杯</span><span>世界智能驾驶挑战赛</span><span>问界 M9 试驾</span><span>中国氢能大会</span>
+    </div>
+  </div>
+
+  <!-- 操盘案例 -->
+  <section id="cases">
+    <div class="kicker grad-text reveal">Selected Work ／ 操盘案例</div>
+    <h2 class="reveal">标杆项目，<span class="grad-text">独立扛住</span></h2>
+    <p class="lead reveal">从国际峰会到科技大会、国际赛事、车企活动——重大项目从需求对接、方案报价、招投标到现场执行、结算回款，全生命周期负责。</p>
+
+    <div class="cases">
+      <div class="case glass prism reveal">
+        <div class="when"><b>2026</b>上海 · 海外</div>
+        <div class="what">
+          <h3>HiFS 金融峰会海外场</h3>
+          <span class="tag">整体运营负责</span>
+        </div>
+        <div class="desc">含南部非洲金融峰会分会场，跨境活动落地，个人操盘规模最大的项目。</div>
+      </div>
+      <div class="case glass prism reveal">
+        <div class="when"><b>2026</b>深圳</div>
+        <div class="what">
+          <h3>华为中国合作伙伴大会 2026 总裁之夜暨颁奖典礼</h3>
+          <span class="tag">全流程运营</span>
+        </div>
+        <div class="desc">5,000 人+ 产业生态旗舰盛会（深圳宝安国际会展中心）框架下的高规格颁奖典礼，全流程运营；细节可面谈。</div>
+      </div>
+      <div class="case glass prism reveal">
+        <div class="when"><b>2025</b>北京</div>
+        <div class="what">
+          <h3>首届中国 RISC-V 生态大会</h3>
+          <span class="tag">大会运营负责</span>
+        </div>
+        <div class="desc">首届行业大会从 0 到 1 落地，成本与供应商管控做到同类项目最优水平。</div>
+      </div>
+      <div class="case glass prism reveal">
+        <div class="when"><b>2025</b>上海</div>
+        <div class="what">
+          <h3>2025 ICPC Challenge Championship powered by Huawei</h3>
+          <span class="tag">活动运营负责</span>
+        </div>
+        <div class="desc">全球 30+ 国家和地区 110+ 顶尖选手与教练同场，围绕大语言模型记忆管理的 5 小时极限挑战，赛事执行与现场体验双线把控。</div>
+      </div>
+      <div class="case glass prism reveal">
+        <div class="when"><b>2024</b>赛事</div>
+        <div class="what">
+          <h3>世界智能驾驶挑战赛 WIDC</h3>
+          <span class="tag">赛事运营负责</span>
+        </div>
+        <div class="desc">多年多期的赛事运营合作，赛事执行与传播配套一体化交付。</div>
+      </div>
+      <div class="case glass prism reveal">
+        <div class="when"><b>2024</b>丽江</div>
+        <div class="what">
+          <h3>问界 M9 大五座媒体试驾先享会</h3>
+          <span class="tag">项目负责</span>
+        </div>
+        <div class="desc">整体策划创意与拍摄布景、媒体试驾路线规划、试驾保障与车辆管理，雪山公路与古镇多场景氛围呈现。</div>
+      </div>
+      <div class="case glass prism reveal">
+        <div class="when"><b>2023</b>行业大会</div>
+        <div class="what">
+          <h3>中国西部氢能大会 ／ 中国燃料电池汽车大会</h3>
+          <span class="tag">大会运营负责</span>
+        </div>
+        <div class="desc">政府背书行业大会连续运营，主论坛与配套活动整体把控。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 现场 -->
+  <section id="onsite">
+    <div class="kicker grad-text reveal">On Site ／ 现场</div>
+    <h2 class="reveal">会场的分量，<span class="grad-text">照片替我说</span></h2>
+    <p class="lead reveal">每个项目 1—2 张大场景空镜：会场、展区、外场与车队氛围，看图即可感受现场的规模与质感。</p>
+
+    <div class="proj reveal">
+      <div class="proj-head">
+        <h3><span class="yr">2026</span> 华为中国合作伙伴大会</h3>
+        <div class="proj-meta">2026.03.19—20 · 深圳宝安国际会展中心 · 5000 人+</div>
+      </div>
+      <p class="proj-desc">华为全年规模最大、覆盖伙伴群体最广的产业生态盛会。连续两年中标大会核心模块，负责策划、设计、现场执行与运营管理。</p>
+      <div class="proj-photos one">
+        <div class="tile prism">
+          <img src="photos/partner-ext.jpg" alt="深圳国际会展中心外场空镜与大会主视觉" loading="lazy">
+          <div class="cap">会场外场空镜 · 深圳国际会展中心</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="proj-head">
+        <h3><span class="yr">2025</span> 上海海思创新大会</h3>
+        <div class="proj-meta">2025.09.24—25 · 上海虹桥绿地铂瑞酒店 · 1000 人+</div>
+      </div>
+      <p class="proj-desc">半导体与智能终端领域年度最高级别开放战略发布会，海思全面拥抱开放市场的标志性行业盛会。</p>
+      <div class="proj-photos">
+        <div class="tile prism">
+          <img src="photos/haic-hall.jpg" alt="上海海思创新大会主会场全景空镜" loading="lazy">
+          <div class="cap">主会场全景空镜</div>
+        </div>
+        <div class="tile prism">
+          <img src="photos/haic-install.jpg" alt="海思创新大会中庭品牌艺术装置" loading="lazy">
+          <div class="cap">中庭品牌艺术装置</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="proj-head">
+        <h3><span class="yr">2025</span> ICPC Challenge Championship</h3>
+        <div class="proj-meta">2025.11 · 上海华为练秋湖园区 · 600 人+</div>
+      </div>
+      <p class="proj-desc">全球 30+ 国家和地区 110+ 顶尖选手与教练同场竞技，围绕「大语言模型记忆管理」设置 5 小时极限挑战。</p>
+      <div class="proj-photos">
+        <div class="tile prism">
+          <img src="photos/icpc-arch.jpg" alt="ICPC 挑战赛入口拱门与红毯空镜" loading="lazy">
+          <div class="cap">赛事入口空镜</div>
+        </div>
+        <div class="tile prism">
+          <img src="photos/icpc-open.jpg" alt="ICPC 挑战赛开幕式大场景" loading="lazy">
+          <div class="cap">开幕式大场景</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="proj-head">
+        <h3><span class="yr">2025</span> 华为 XMAGE 手机影像品鉴会</h3>
+        <div class="proj-meta">2025.06.12 · 上海上生新所 · 200 人</div>
+      </div>
+      <p class="proj-desc">移动影像领域年度旗舰线下品鉴活动，落地上生新所艺术街区，汇聚摄影家协会专家与影像爱好者。</p>
+      <div class="proj-photos">
+        <div class="tile prism">
+          <img src="photos/xmage-pool.jpg" alt="上生新所泳池区 XMAGE 品牌投影空镜" loading="lazy">
+          <div class="cap">泳池区品牌投影空镜</div>
+        </div>
+        <div class="tile prism">
+          <img src="photos/xmage-showroom.jpg" alt="XMAGE 影像展厅氛围" loading="lazy">
+          <div class="cap">影像展厅氛围</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="proj-head">
+        <h3><span class="yr">2025</span> WAIC 昇腾人工智能展</h3>
+        <div class="proj-meta">2025.07.26—29 · 上海 · 展区 800 ㎡+</div>
+      </div>
+      <p class="proj-desc">国产 AI 算力底座旗舰展区，首次线下展出业界最大规模昇腾 384 超节点真机，呈现 11 大行业智能化实践成果。</p>
+      <div class="proj-photos one">
+        <div class="tile prism">
+          <img src="photos/waic-booth.jpg" alt="WAIC 昇腾人工智能展主展区空镜" loading="lazy">
+          <div class="cap">昇腾主展区空镜</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="proj-head">
+        <h3><span class="yr">2024</span> 问界 M9 大五座媒体试驾先享会</h3>
+        <div class="proj-meta">2024.08.16—27 · 丽江金茂凯悦酒店 / 阿美泽营地</div>
+      </div>
+      <p class="proj-desc">整体策划创意与拍摄布景、媒体试驾路线规划、试驾保障与车辆管理，雪山公路与古镇多场景氛围呈现。</p>
+      <div class="proj-photos">
+        <div class="tile prism">
+          <img src="photos/m9-snow.jpg" alt="问界 M9 停靠雪山观景平台" loading="lazy">
+          <div class="cap">雪山观景平台</div>
+        </div>
+        <div class="tile prism">
+          <img src="photos/m9-horse.jpg" alt="问界 M9 与骑手穿行林间草地" loading="lazy">
+          <div class="cap">林间草地外景</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note reveal">现场照片选自公司项目案例集，版权归活动主办方所有，此处仅作个人履历展示。</div>
+  </section>
+
+  <!-- 项目足迹 -->
+  <section id="track">
+    <div class="kicker grad-text reveal">Project Index ／ 2025 — 2026 项目足迹</div>
+    <h2 class="reveal">两年，<span class="grad-text">20 场活动</span></h2>
+    <p class="lead reveal">以下项目均配备现场照片云相册，点击名称可查看（部分相册设有密码，向我索取即可）。</p>
+    <div class="note reveal">涉密与内部项目仅列名称、不开放相册入口。照片仅供活动回顾，请勿外传。</div>
+
+    <div class="index reveal">
+      <div class="idx-item"><span class="d">2025.02 · 北京</span><span class="n">2025 中国 RISC-V 生态大会</span><span class="inner">内部项目</span></div>
+      <div class="idx-item"><span class="d">2025.09 · 上海</span><span class="n"><a href="https://live.photoplus.cn/live/pc/16743950/" target="_blank" rel="noopener">上海海思 2025 创新大会</a></span></div>
+      <div class="idx-item"><span class="d">2025.04 · 武汉</span><span class="n"><a href="https://live.photoplus.cn/live/pc/96713394/" target="_blank" rel="noopener">3GPP RAN4 #114-Bis Social Event</a></span></div>
+      <div class="idx-item"><span class="d">2025.04 · 香港</span><span class="n"><a href="https://live.photoplus.cn/live/pc/15601242/" target="_blank" rel="noopener">Huawei Smart Urban Rail Summit</a></span></div>
+      <div class="idx-item"><span class="d">2025.05 · 北京</span><span class="n"><a href="https://live.photoplus.cn/live/pc/58071766/" target="_blank" rel="noopener">2026 油气行业峰会</a></span></div>
+      <div class="idx-item"><span class="d">2025.05 · 深圳</span><span class="n"><a href="https://live.photoplus.cn/live/34835851?accessFrom=qrcode&userType=null&code=001nTnll2FDh3i4Ncqml2XStki0nTnl7&state=STATE" target="_blank" rel="noopener">开源鸿蒙开发者大会 2025</a></span></div>
+      <div class="idx-item"><span class="d">2025.06 · 上海</span><span class="n">中国终端核心零售合作伙伴晚宴</span><span class="inner">内部项目</span></div>
+      <div class="idx-item"><span class="d">2025.06 · 上海</span><span class="n"><a href="https://m.alltuu.com/album/beeefff510178af69e5dcb5725bc25f3?menu=live" target="_blank" rel="noopener">华为 XMAGE 手机影像品鉴会</a></span></div>
+      <div class="idx-item"><span class="d">2025.07 · 上海</span><span class="n"><a href="https://m.alltuu.com/topic/view/large/1004407742/" target="_blank" rel="noopener">WAIC — 昇腾高层交流</a></span></div>
+      <div class="idx-item"><span class="d">2025.07 · 上海</span><span class="n"><a href="https://m.alltuu.com/topic/view/large/1024222339/?from=qrCode" target="_blank" rel="noopener">WAIC — 昇腾人工智能展</a></span></div>
+      <div class="idx-item"><span class="d">2025.08 · 浙江</span><span class="n"><a href="https://m.alltuu.com/album/fbb5599a70e444233f5c31c1d1dd73d4?menu=live" target="_blank" rel="noopener">XMAGE 共见 · 安吉</a></span></div>
+      <div class="idx-item"><span class="d">2025.09 · 深圳</span><span class="n">2025 年中国终端 MKT 供应商大会</span><span class="inner">内部项目</span></div>
+      <div class="idx-item"><span class="d">2025.11 · 上海</span><span class="n">2025 ICPC Challenge Championship</span><span class="inner">内部项目</span></div>
+      <div class="idx-item"><span class="d">2025.12 · 上海</span><span class="n"><a href="https://live.photoplus.cn/live/47342872?accessFrom=qrcode" target="_blank" rel="noopener">华为开发者大赛暨开发者年度会议</a></span></div>
+      <div class="idx-item"><span class="d">2026.01 · 成都</span><span class="n"><a href="https://live.photoplus.cn/live/70765295?accessFrom=qrcode" target="_blank" rel="noopener">2025 金华威核心伙伴峰会</a></span></div>
+      <div class="idx-item"><span class="d">2026.03 · 深圳</span><span class="n">华为中国合作伙伴大会 2026 总裁之夜</span><span class="inner">内部项目</span></div>
+      <div class="idx-item"><span class="d">2026.05 · 上海</span><span class="n">2026 HiFS 金融峰会海外场</span><span class="inner">内部项目</span></div>
+      <div class="idx-item"><span class="d">2026.06 · 上海</span><span class="n"><a href="https://m.alltuu.com/topic/view/large/1016355675/?from=link" target="_blank" rel="noopener">华为智能光伏</a></span></div>
+      <div class="idx-item"><span class="d">2026.09 · 北京</span><span class="n"><a href="https://live.photoplus.cn/live/pc/15164823/#/live" target="_blank" rel="noopener">瑞迈特新品发布会</a></span></div>
+      <div class="idx-item"><span class="d">2026.10</span><span class="n"><a href="https://live.photoplus.cn/live/82927504?accessFrom=qrcode" target="_blank" rel="noopener">京洽会</a></span></div>
+    </div>
+  </section>
+
+  <!-- 能力 -->
+  <section id="skills">
+    <div class="kicker grad-text reveal">Capabilities ／ 能力</div>
+    <h2 class="reveal">甲方视角的<span class="grad-text">项目管理</span></h2>
+    <p class="lead reveal">在乙方全链路摸爬滚打过，所以最清楚预算该花在哪里、供应商该怎么管、现场哪里会出问题。</p>
+
+    <div class="skills">
+      <div class="skill-group glass prism reveal">
+        <div class="no"><span class="grad-text">01</span></div>
+        <h3>项目管理</h3>
+        <p>全生命周期管理、多项目并行、预算编制与控本、招投标、供应商统筹与比价、风险预案、结算回款。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <div class="no"><span class="grad-text">02</span></div>
+        <h3>大客户协作</h3>
+        <p>需求对接、方案提报、跨部门协调、年度框架客户维护与续约支撑，熟悉大型客户的对接与执行标准。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <div class="no"><span class="grad-text">03</span></div>
+        <h3>策划创意</h3>
+        <p>创意提案、活动流程设计、体验动线规划、活动文案——设计出身，提案表达有说服力。</p>
+      </div>
+      <div class="skill-group glass prism reveal">
+        <div class="no"><span class="grad-text">04</span></div>
+        <h3>设计与 AI 工具链</h3>
+        <p>平面设计、活动主视觉、物料视觉表达，Photoshop / Illustrator 熟练；AI 绘图选型、自动化信息流、行业调研提效。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 履历 -->
+  <section id="career">
+    <div class="kicker grad-text reveal">Career ／ 履历</div>
+    <h2 class="reveal">从设计师<span class="grad-text">到项目总监</span></h2>
+
+    <div class="career">
+      <div class="career-row reveal">
+        <div class="when">2016 — 至今</div>
+        <div class="body">
+          <h3>北京杰创整合文化传播有限公司</h3>
+          <p>项目总监（2023 — 至今）→ 项目经理（2020 — 2023）→ 活动策划（2018 — 2020）→ 平面设计（2016 — 2018）。同一家公司稳步晋升，完整走过 设计师 → 策划 → 项目经理 → 项目总监 的上升链路。</p>
+        </div>
+      </div>
+      <div class="career-row reveal">
+        <div class="when">2008 — 2016</div>
+        <div class="body">
+          <h3>设计岗积累</h3>
+          <p>项邦国际广告（北京）、北京海逸盛世文化传播、北京嘉雷科技等，历任平面设计师、设计经理 / 主管。8 年设计功底，支撑今天每一次提案表达。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 页脚 / 联系 -->
+<footer id="contact">
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="foot">
+    <div>
+      <h2 class="reveal">正在寻找 <span class="grad-text">甲方市场活动 / 品牌活动 / 会务运营</span> 管理岗</h2>
+      <div class="contact-list reveal">
+        <div><span class="k">电话</span><a href="tel:15811064386">158 1106 4386</a></div>
+        <div><span class="k">城市</span><span>北京（可接受出差）</span></div>
+      </div>
+    </div>
+    <div class="fine reveal">
+      © 2026 杨俊泉 · 本页项目信息用于个人履历展示<br>
+      现场照片版权归活动主办方所有，仅作个人履历展示
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 滚动进度条
+  const progress = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 滚动入场（错峰）+ 滚动兜底（IO 不可用时也能显示）
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  const showReveal = (el) => {
+    if (el.classList.contains('in')) return;
+    const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const idx = Math.max(0, siblings.indexOf(el));
+    el.style.setProperty('--d', Math.min(idx * 90, 540) + 'ms');
+    el.classList.add('in');
+  };
+  const checkReveal = () => {
+    const vh = window.innerHeight;
+    reveals.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > -40) showReveal(el);
+    });
+  };
+  if (reduce) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          showReveal(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+    window.addEventListener('scroll', checkReveal, { passive: true });
+    window.addEventListener('resize', checkReveal);
+    setTimeout(checkReveal, 400);
+    setTimeout(checkReveal, 1200);
+    setTimeout(checkReveal, 2500);
+  }
+
+  // 数字滚动
+  const fmt = (n) => n.toLocaleString('en-US');
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.count, 10);
+      cio.unobserve(el);
+      if (reduce) { el.textContent = fmt(target); return; }
+      const dur = 1400;
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => cio.observe(el));
+  // 兜底：3.5 秒后数字若未滚动到位（含慢设备），直接显示终值
+  setTimeout(() => {
+    counters.forEach(el => {
+      const target = parseInt(el.dataset.count, 10);
+      const now = parseInt(el.textContent.replace(/[^\d]/g, ''), 10) || 0;
+      if (now < target) el.textContent = fmt(target);
+    });
+  }, 3500);
+</script>
+
+</body>
+</html>
